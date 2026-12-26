@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Row, Container, Card, Badge } from 'react-bootstrap';
-import { API_KEY } from '../config';
+import { NEWS_API_URL } from '../config';
 
 function GujaratiHealthPage() {
 
   const [data, setData] = useState([]);
 
   const apiGet = () => {
-    fetch("https://gnews.io/api/v4/top-headlines?category=health&lang=gu&apikey=" + API_KEY)
+    fetch(`${NEWS_API_URL}?category=health&lang=gu`)
       .then((response) => response.json())
       .then((json) => {
         if (json.articles) {

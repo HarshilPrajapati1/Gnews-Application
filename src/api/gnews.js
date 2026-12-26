@@ -1,12 +1,11 @@
 import axios from 'axios';
-import { API_KEY } from '../config';
-
-const BASE = 'https://gnews.io/api/v4/search?q=example&lang=en&country=us&max=10&apikey=f1315b0f48736fed329cb6d8e8de01ee';
+import { NEWS_API_URL } from '../config';
 
 async function request(path, params = {}) {
-  const finalParams = { ...params, apikey: API_KEY };
   try {
-    const res = await axios.get(`${BASE}${path}`, { params: finalParams });
+    const res = await axios.get(NEWS_API_URL, {
+      params: { ...params, endpoint: path.slice(1) },
+    });
     return res.data;
   } catch (err) {
     console.error('GNews API request failed', err);

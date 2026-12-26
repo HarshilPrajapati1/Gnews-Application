@@ -71,18 +71,11 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/t
 
 ## GNews API setup
 
-1. Get a free API key from https://gnews.io and note it.
-2. Create a file named `.env` in the project root with this line:
+The app calls GNews through the Vercel serverless function in `api/news.js`, so the API key stays on the server and browser requests use the same-origin `/api/news` endpoint.
 
-```
-REACT_APP_GNEWS_API_KEY=your_real_api_key_here
-```
+For deployment, add `GNEWS_API_KEY` in the Vercel project's **Settings → Environment Variables** for the environments you use, then redeploy.
 
-3. Restart the dev server (`npm start`) so Create React App picks up the env var.
-4. The app uses a small API client at `src/api/gnews.js`. Pages should call `getTopHeadlines()` or `search()` instead of embedding the key in source.
+For local full-stack development, add `GNEWS_API_KEY=your_api_key` to `.env.local` and run `npx vercel dev`. The Vercel CLI may ask you to log in and link the project. `npm start` only runs the React frontend and does not run the `/api/news` function.
 
-Notes:
-- Keep your key secret. Do not commit `.env` to source control.
-- The free GNews plan may not enable CORS for browser usage. If you see CORS errors, run requests from a small server-side proxy (Express) or upgrade the plan.
-- Axios is used for requests; it's already in `package.json`.
+Keep API keys out of client-side `REACT_APP_` variables and source control. The `.env*` files are ignored by Git.
 
